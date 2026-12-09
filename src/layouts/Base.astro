@@ -16,10 +16,10 @@ import videos from '../data/videos.json';
 export interface Props {
   title: string;
   description: string;
-  path: string;              // "/", "/writing/", "/writing/<id>/"
+  path: string;
   ogType?: string;
   jsonLd?: unknown;
-  current?: string;          // nav pillar to mark aria-current
+  current?: string;
 }
 
 const {
@@ -34,16 +34,6 @@ const {
 const SITE = 'https://kylecovan.com';
 const canonical = `${SITE}${path}`;
 
-/* Nav simplified: name (home) and Contact. In Your Sight removed for now while writing is outdated. */
-const onHome = path === '/';
-const nav = [
-  { label: 'Kyle Covan', href: '/' },
-  { label: 'Contact',    href: onHome ? '#contact' : '/#contact' },
-];
-
-/* Entry 01 is the no-JS fallback, hardcoded exactly as it was in the hand-built
-   version. The script below swaps in a random pick during parse, before first
-   paint, so there is no flash of the default. */
 const fallback = videos[0];
 ---
 <!DOCTYPE html>
@@ -65,7 +55,7 @@ const fallback = videos[0];
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kyle Covan — Psalm 51">
+<meta property="og:image:alt" content="Kyle Covan — Matthew 6:22-23">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content={`${SITE}/og-2.png`}>
@@ -82,16 +72,6 @@ const fallback = videos[0];
 <body>
 <div class="page">
   <main>
-
-    <div class="topbar">
-      <nav class="topnav" aria-label="Sections">
-        {nav.map(item => (
-          <a href={item.href} aria-current={current === item.label ? 'page' : undefined}>
-            {item.html ? <Fragment set:html={item.html} /> : item.label}
-          </a>
-        ))}
-      </nav>
-    </div>
 
     <slot />
 
