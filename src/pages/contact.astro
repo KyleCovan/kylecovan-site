@@ -20,8 +20,11 @@ const description = 'Reach out to Kyle Covan. Email, X, and YouTube.';
 
     <h2 id="contact-heading">Reach out anytime</h2>
 
-    <!-- Replace YOUR_FORM_ID with your Formspree form ID after signing up at formspree.io -->
-    <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <form class="contact-form" action="https://formsubmit.co/kyle@kylecovan.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from kylecovan.com">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none">
+
       <label for="name">Name</label>
       <input type="text" id="name" name="name" required>
 
